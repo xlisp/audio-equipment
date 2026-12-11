@@ -19,7 +19,7 @@
 * --- Simulation Parameters ---
 .param VCC_VAL=20
 .param VR2_VAL=140     ; 500 ohm trimmer setting (500=safe off, ~140=30mA Iq)
-.param VIN_AMP=0.33    ; 0.33Vpk (~0.23Vrms) -> ~7.5Vpk (~7W RMS into 4 ohm)
+.param VIN_AMP=0.45    ; 0.45Vpk (~0.32Vrms, typical phone output) -> ~7.2Vpk (~6.5W RMS into 4 ohm)
 
 * --- Power Supply & Reverse-Polarity Protection ---
 V_PSU   vcc_raw 0   DC {VCC_VAL}
