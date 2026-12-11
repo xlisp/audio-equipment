@@ -573,12 +573,12 @@ def build_schematic():
     # =========================================================================
     # Main Power Rail (VCC) and Ground Bus (GND)
     # =========================================================================
-    Y_VCC = 160
+    Y_VCC = 192
     Y_GND = 1222
 
     # VCC red bus runs from D1 cathode (x=255) to Q7 collector (x=1910)
     c.line(255, Y_VCC, 1910, Y_VCC, color=COL_VCC, width=4.0)
-    c.test_point(392, 134, "TP1: VCC ≈ 19.7V (20V供电)", anchor="cm")
+    c.test_point(392, 162, "TP1: VCC ≈ 19.7V (20V供电)", anchor="cm")
 
     # Main GND bus across the bottom
     c.line(80, Y_GND, 2240, Y_GND, color=COL_GND, width=4.0)
@@ -589,31 +589,31 @@ def build_schematic():
     # =========================================================================
     # STAGE 1: Power Supply Input, Reverse-Polarity Protection & Filtering
     # =========================================================================
-    c.rect(62, 140, 146, 250, fill="#FFFFFF", outline=COL_BORDER, width=2.4, radius=6)
-    c.text(104, 152, "J_PWR", size=14, color=COL_REF, bold=True, anchor="ct")
-    c.text(104, 172, "DC 20V", size=13, color=COL_VCC, bold=True, anchor="ct")
-    c.text(104, 192, "PD 诱骗板", size=12, color=COL_NOTE, anchor="ct")
-    c.text(104, 209, "或 5V→20V", size=12, color=COL_NOTE, anchor="ct")
-    c.text(104, 226, "升压模块", size=12, color=COL_NOTE, anchor="ct")
-    c.circle(146, 160, 4.5, fill=COL_VCC, outline=COL_VCC)
-    c.circle(146, 232, 4.5, fill=COL_GND, outline=COL_GND)
-    c.text(136, 160, "+", size=15, color=COL_VCC, bold=True, anchor="rm")
-    c.text(136, 232, "-", size=16, color=COL_GND, bold=True, anchor="rm")
+    c.rect(62, 168, 146, 282, fill="#FFFFFF", outline=COL_BORDER, width=2.4, radius=6)
+    c.text(104, 180, "J_PWR", size=14, color=COL_REF, bold=True, anchor="ct")
+    c.text(104, 200, "DC 20V", size=13, color=COL_VCC, bold=True, anchor="ct")
+    c.text(104, 220, "PD 诱骗板", size=12, color=COL_NOTE, anchor="ct")
+    c.text(104, 237, "或 5V→20V", size=12, color=COL_NOTE, anchor="ct")
+    c.text(104, 254, "升压模块", size=12, color=COL_NOTE, anchor="ct")
+    c.circle(146, Y_VCC, 4.5, fill=COL_VCC, outline=COL_VCC)
+    c.circle(146, 260, 4.5, fill=COL_GND, outline=COL_GND)
+    c.text(136, Y_VCC, "+", size=15, color=COL_VCC, bold=True, anchor="rm")
+    c.text(136, 260, "-", size=16, color=COL_GND, bold=True, anchor="rm")
 
     # D1: 1N5822 Schottky
     c.schottky_h(146, 255, Y_VCC, "D1", "1N5822 (3A)")
     c.text(200, Y_VCC + 20, "防反接保护", size=12, color=COL_NOTE, anchor="ct")
 
     # C1 (2200uF/35V) & C2 (100nF)
-    c.dot(275, Y_VCC, color=COL_VCC)
-    c.cap_v(275, Y_VCC, 392, "C1", "2200µF/35V", polarized=True, plus_top=True, label_side="left", dx=22)
+    c.dot(280, Y_VCC, color=COL_VCC)
+    c.cap_v(280, Y_VCC, 396, "C1", "2200µF/35V", polarized=True, plus_top=True, label_side="left", dx=30)
     c.dot(348, Y_VCC, color=COL_VCC)
-    c.cap_v(348, Y_VCC, 392, "C2", "100nF", polarized=False, label_side="right", dx=20)
-    c.wire_path([(146, 232), (168, 232), (168, 392), (348, 392)], color=COL_GND, width=3.0)
-    c.dot(275, 392, color=COL_GND)
-    c.gnd(312, 392)
-    c.dot(312, 392, color=COL_GND)
-    c.text(312, 436, "★ 星型接地总汇点", size=12.5, color=COL_WARN_TX, bold=True, anchor="ct")
+    c.cap_v(348, Y_VCC, 396, "C2", "100nF", polarized=False, label_side="right", dx=20)
+    c.wire_path([(146, 260), (168, 260), (168, 396), (348, 396)], color=COL_GND, width=3.0)
+    c.dot(280, 396, color=COL_GND)
+    c.gnd(314, 396)
+    c.dot(314, 396, color=COL_GND)
+    c.text(314, 438, "★ 星型接地总汇点", size=12.5, color=COL_WARN_TX, bold=True, anchor="ct")
 
     # =========================================================================
     # STAGE 2: 3.5mm Audio Input, Stereo-to-Mono Mixer, Volume & RF Filter
@@ -660,24 +660,23 @@ def build_schematic():
     # =========================================================================
     # STAGE 3: Vcc/2 Reference, PNP Differential Pair (Q1, Q2) & NFB
     # =========================================================================
-    # R1 (10k) & R2 (10k) at x=520, C5 (100uF/35V) at x=605
-    c.dot(520, Y_VCC, color=COL_VCC)
-    c.resistor_v(520, Y_VCC, 315, "R1", "10kΩ", label_side="right")
-    Y_VREF = 340
-    c.line(520, 315, 520, Y_VREF, color=COL_WIRE, width=2.8)
-    c.dot(520, Y_VREF)
-    c.resistor_v(520, Y_VREF, 495, "R2", "10kΩ", label_side="left")
-    c.wire_path([(520, 495), (520, 535), (485, 535), (485, Y_GND)], color=COL_GND, width=2.8)
-    c.dot(485, Y_GND, color=COL_GND)
+    # R1 (10k) & R2 (10k) at x=530, C5 (100uF/35V) at x=605 -> local GND symbol (zero wire crossings over R_in!)
+    c.dot(530, Y_VCC, color=COL_VCC)
+    c.resistor_v(530, Y_VCC, 330, "R1", "10kΩ", label_side="right")
+    Y_VREF = 352
+    c.line(530, 330, 530, Y_VREF, color=COL_WIRE, width=2.8)
+    c.dot(530, Y_VREF)
+    c.resistor_v(530, Y_VREF, 498, "R2", "10kΩ", label_side="left")
 
-    c.line(520, Y_VREF, 690, Y_VREF, color=COL_WIRE, width=2.8)
+    c.line(530, Y_VREF, 690, Y_VREF, color=COL_WIRE, width=2.8)
     c.dot(605, Y_VREF)
-    c.cap_v(605, Y_VREF, 495, "C5", "100µF/35V", polarized=True, plus_top=True, label_side="right", dx=20)
-    c.wire_path([(605, 495), (605, 535), (520, 535)], color=COL_GND, width=2.8)
-    c.dot(520, 535, color=COL_GND)
-    c.test_point(605, 296, "TP2: VREF≈9.9V", anchor="cm")
+    c.cap_v(605, Y_VREF, 498, "C5", "100µF/35V", polarized=True, plus_top=True, label_side="right", dx=20)
+    c.wire_path([(530, 498), (530, 526), (605, 526), (605, 498)], color=COL_GND, width=2.8)
+    c.dot(568, 526, color=COL_GND)
+    c.gnd(568, 526)
+    c.test_point(625, 306, "TP2: VREF≈9.9V", anchor="cm")
 
-    # R3 (18k) from VREF (x=690, y=340) down to b1 (y=650)
+    # R3 (18k) from VREF (x=690, y=352) down to b1 (y=650)
     c.resistor_v(690, Y_VREF + 75, 595, "R3", "18kΩ", label_side="left")
     c.line(690, Y_VREF, 690, Y_VREF + 75, color=COL_WIRE, width=2.8)
     c.line(690, 595, 690, 650, color=COL_WIRE, width=2.8)
@@ -685,17 +684,22 @@ def build_schematic():
 
     # Differential Pair Q1 (left) & Q2 (right): PNP 2N5401 (flip_v=True -> E top, C bottom)
     q1 = c.bjt(760, 650, bjt_type="PNP", mirror=False, flip_v=True,
-               ref="Q1", val="2N5401", label_side="bottom_left")
+               ref="Q1", val="2N5401", label_side="none")
+    c.text(722, 684, "Q1", size=15, color=COL_REF, bold=True, anchor="rm")
+    c.text(722, 703, "2N5401", size=14, color=COL_VAL, bold=True, anchor="rm")
+
     q2 = c.bjt(910, 650, bjt_type="PNP", mirror=True, flip_v=True,
-               ref="Q2", val="2N5401", label_side="bottom_right")
+               ref="Q2", val="2N5401", label_side="none")
+    c.text(942, 602, "Q2", size=15, color=COL_REF, bold=True, anchor="lm")
+    c.text(942, 621, "2N5401", size=13.5, color=COL_VAL, bold=True, anchor="lm")
 
     c.line(690, 650, q1["B"][0], q1["B"][1], color=COL_WIRE, width=2.8)
 
     # R4 (5.6k) tail resistor from VCC to shared emitters e12
     X_TAIL = 835
     c.dot(X_TAIL, Y_VCC, color=COL_VCC)
-    c.resistor_v(X_TAIL, Y_VCC, 345, "R4", "5.6kΩ", label_side="right")
-    c.wire_path([(X_TAIL, 345), (X_TAIL, 570)], color=COL_WIRE, width=2.8)
+    c.resistor_v(X_TAIL, Y_VCC, 355, "R4", "5.6kΩ", label_side="right")
+    c.wire_path([(X_TAIL, 355), (X_TAIL, 570)], color=COL_WIRE, width=2.8)
     c.dot(X_TAIL, 570)
     c.wire_path([(q1["E"][0], q1["E"][1]), (q1["E"][0], 570), (q2["E"][0], 570), (q2["E"][0], q2["E"][1])],
                 color=COL_WIRE, width=2.8)
@@ -718,26 +722,28 @@ def build_schematic():
     c.dot(X_B2, q2["B"][1])
     c.wire_path([(X_B2, q2["B"][1]), (X_B2, 855)], color=COL_WIRE, width=2.8)
     c.resistor_v(X_B2, 855, 975, "R16", "1kΩ", label_side="left")
-    c.cap_v(X_B2, 975, 1118, "C6", "47µF/25V", polarized=True, plus_top=True, label_side="left", dx=20)
+    c.cap_v(X_B2, 975, 1118, "C6", "47µF/25V", polarized=True, plus_top=True, label_side="left", dx=30)
     c.wire_path([(X_B2, 1118), (X_B2, Y_GND)], color=COL_GND, width=2.8)
     c.dot(X_B2, Y_GND, color=COL_GND)
 
-    # Feedback return bus along Y_FB=1150 -> R7 (22k) -> VOUT drop at x=1990
+    # Feedback return bus along Y_FB=1150 -> R7 (22k) -> VOUT drop at x=2008
     Y_FB = 1150
     c.wire_path([(X_B2, q2["B"][1]), (1012, q2["B"][1]), (1012, Y_FB), (1160, Y_FB)], color=COL_WIRE, width=2.8)
     c.resistor_h(1160, 1300, Y_FB, "R7", "22kΩ (主负反馈)", label_pos="top")
-    c.line(1300, Y_FB, 1990, Y_FB, color=COL_WIRE, width=2.8)
+    c.line(1300, Y_FB, 2008, Y_FB, color=COL_WIRE, width=2.8)
 
     # =========================================================================
     # STAGE 4: VAS (Q3), Miller Cap (C7), Bootstrap (R8,R9,C8) & Vbe Mult (Q4)
     # =========================================================================
     # Q3 (2N5551 NPN) at (1145, 815): B=(1107, 815), C=(1161, 777), E=(1161, 853)
     q3 = c.bjt(1145, Y_Q3B, bjt_type="NPN", mirror=False, flip_v=False,
-               ref="Q3", val="2N5551", label_side="bottom_right")
+               ref="Q3", val="2N5551", label_side="none")
+    c.text(1112, 856, "Q3", size=15, color=COL_REF, bold=True, anchor="rm")
+    c.text(1112, 875, "2N5551", size=14, color=COL_VAL, bold=True, anchor="rm")
 
     # Wire from Q1(C) (776, 815) -> Q3(B) (1107, 815)
     c.line(q1["C"][0], Y_Q3B, q3["B"][0], q3["B"][1], color=COL_WIRE, width=2.8)
-    c.test_point(1062, 780, "TP3: Vb3≈0.95V", anchor="cm")
+    c.test_point(1048, 780, "TP3: Vb3≈0.95V", anchor="rm")
 
     # R6 (47 ohm) from Q3(E) to GND
     c.resistor_v(q3["E"][0], q3["E"][1], 995, "R6", "47Ω", label_side="right")
@@ -751,47 +757,49 @@ def build_schematic():
     c.wire_path([(q3["C"][0], q3["C"][1]), (q3["C"][0], 705)], color=COL_WIRE, width=2.8)
     c.dot(q3["C"][0], 705)
 
-    # Bootstrap upper load R8 (680) + R9 (680) at X_VAS = 1340
-    X_VAS = 1340
+    # Bootstrap upper load R8 (680) + R9 (680) at X_VAS = 1350
+    X_VAS = 1350
     c.dot(X_VAS, Y_VCC, color=COL_VCC)
-    c.resistor_v(X_VAS, Y_VCC, 290, "R8", "680Ω", label_side="left")
-    Y_BOOT = 318
-    c.line(X_VAS, 290, X_VAS, Y_BOOT, color=COL_WIRE, width=2.8)
+    c.resistor_v(X_VAS, Y_VCC, 305, "R8", "680Ω", label_side="left")
+    Y_BOOT = 330
+    c.line(X_VAS, 305, X_VAS, Y_BOOT, color=COL_WIRE, width=2.8)
     c.dot(X_VAS, Y_BOOT)
-    c.resistor_v(X_VAS, Y_BOOT, 455, "R9", "680Ω", label_side="left")
-    c.test_point(1235, 318, "TP4: VBOOT≈15.6V", anchor="rm")
+    c.resistor_v(X_VAS, Y_BOOT, 460, "R9", "680Ω", label_side="left")
+    c.test_point(1245, 330, "TP4: VBOOT≈15.6V", anchor="rm")
 
-    # C8 (100uF/35V Bootstrap cap) from VBOOT -> across top at y=220 -> down to VOUT (x=1990, y=655)
-    c.cap_h(X_VAS, 1525, Y_BOOT, "C8", "100µF/35V (自举升压)", polarized=True, plus_left=True, label_pos="top")
-    c.wire_path([(1525, Y_BOOT), (1550, Y_BOOT), (1550, 218), (1990, 218), (1990, 655)], color=COL_WIRE, width=2.8)
+    # C8 (100uF/35V Bootstrap cap) from VBOOT -> across top at y=236 -> down to VOUT (x=2008, y=655)
+    c.cap_h(X_VAS, 1528, Y_BOOT, "C8", "100µF/35V (自举升压)", polarized=True, plus_left=True, label_pos="top")
+    c.wire_path([(1528, Y_BOOT), (1552, Y_BOOT), (1552, 236), (2008, 236), (2008, 655)], color=COL_WIRE, width=2.8)
 
     # Node c4 (Top of Vbe multiplier / Q5 Base) at Y_C4 = 475
     Y_C4 = 475
-    c.line(X_VAS, 455, X_VAS, Y_C4, color=COL_WIRE, width=2.8)
+    c.line(X_VAS, 460, X_VAS, Y_C4, color=COL_WIRE, width=2.8)
     c.dot(X_VAS, Y_C4)
 
     # Node c3 (Bottom of Vbe multiplier / Q3 Collector / Q6 Base) at Y_C3 = 835
     Y_C3 = 835
-    c.wire_path([(q3["C"][0], 705), (1205, 705), (1205, Y_C3), (X_VAS, Y_C3)], color=COL_WIRE, width=2.8)
+    c.wire_path([(q3["C"][0], 705), (1200, 705), (1200, Y_C3), (X_VAS, Y_C3)], color=COL_WIRE, width=2.8)
     c.dot(X_VAS, Y_C3)
 
     # Q4 (BD139 NPN Vbe multiplier, MIRRORED so Base faces RIGHT into R10/R11+VR2!)
-    # With mirror=True at cx=1356, cy=655: C=(1340, 617), E=(1340, 693), B=(1394, 655) -> PERFECT!
-    c.rect(1292, 588, 1412, 720, fill="#FEF3C7", outline="#F59E0B", width=2.0, dash=True, radius=8)
-    c.text(1352, 574, "★ Q4 贴紧大管散热片!", size=12.5, color="#B45309", bold=True, anchor="cb")
-    q4 = c.bjt(1356, 655, bjt_type="NPN", mirror=True, flip_v=False,
-               ref="Q4", val="BD139", label_side="left")
+    # With mirror=True at cx=1366, cy=655: C=(1350, 617), E=(1350, 693), B=(1404, 655)
+    c.rect(1284, 588, 1420, 720, fill="#FEF3C7", outline="#F59E0B", width=2.0, dash=True, radius=8)
+    c.text(1342, 576, "★ Q4 贴散热片!", size=12, color="#B45309", bold=True, anchor="rb")
+    q4 = c.bjt(1366, 655, bjt_type="NPN", mirror=True, flip_v=False,
+               ref="Q4", val="BD139", label_side="none")
+    c.text(1332, 646, "Q4", size=14, color=COL_REF, bold=True, anchor="rm")
+    c.text(1332, 664, "BD139", size=13, color=COL_VAL, bold=True, anchor="rm")
 
     c.line(X_VAS, Y_C4, q4["C"][0], q4["C"][1], color=COL_WIRE, width=2.8)
     c.line(q4["E"][0], q4["E"][1], X_VAS, Y_C3, color=COL_WIRE, width=2.8)
 
-    # C9 (100nF) AC bypass across Q4 C-E on the LEFT (x=1262)
-    c.line(1262, Y_C4, X_VAS, Y_C4, color=COL_WIRE, width=2.6)
-    c.cap_v(1262, Y_C4, Y_C3, "C9", "100nF", polarized=False, label_side="left", dx=20)
-    c.dot(1262, Y_C3)
+    # C9 (100nF) AC bypass across Q4 C-E on the LEFT (x=1246)
+    c.line(1246, Y_C4, X_VAS, Y_C4, color=COL_WIRE, width=2.6)
+    c.cap_v(1246, Y_C4, Y_C3, "C9", "100nF", polarized=False, label_side="left", dx=20)
+    c.dot(1246, Y_C3)
 
-    # Fail-safe Vbe Multiplier Resistor Divider at X_VBE = 1445
-    X_VBE = 1445
+    # Fail-safe Vbe Multiplier Resistor Divider at X_VBE = 1452
+    X_VBE = 1452
     c.line(X_VAS, Y_C4, X_VBE, Y_C4, color=COL_WIRE, width=2.8)
     c.dot(X_VBE, Y_C4)
     c.resistor_v(X_VBE, Y_C4, 615, "R10", "2.2kΩ", label_side="right")
@@ -811,14 +819,18 @@ def build_schematic():
 
     # Q5 (BD139 NPN Driver) at (1675, 475): B=(1637, 475), C=(1691, 437), E=(1691, 513)
     q5 = c.bjt(1675, Y_C4, bjt_type="NPN", mirror=False, flip_v=False,
-               ref="Q5", val="BD139", label_side="top_left")
+               ref="Q5", val="BD139", label_side="none")
+    c.text(1712, 464, "Q5", size=15, color=COL_REF, bold=True, anchor="lm")
+    c.text(1712, 483, "BD139", size=14, color=COL_VAL, bold=True, anchor="lm")
     c.line(X_VBE, Y_C4, q5["B"][0], q5["B"][1], color=COL_WIRE, width=2.8)
     c.line(q5["C"][0], q5["C"][1], q5["C"][0], Y_VCC, color=COL_VCC, width=3.0)
     c.dot(q5["C"][0], Y_VCC, color=COL_VCC)
 
     # Q6 (BD140 PNP Driver, flip_v=True) at (1675, 835): B=(1637, 835), E=(1691, 797), C=(1691, 873)
     q6 = c.bjt(1675, Y_C3, bjt_type="PNP", mirror=False, flip_v=True,
-               ref="Q6", val="BD140", label_side="bottom_left")
+               ref="Q6", val="BD140", label_side="none")
+    c.text(1712, 828, "Q6", size=15, color=COL_REF, bold=True, anchor="lm")
+    c.text(1712, 847, "BD140", size=14, color=COL_VAL, bold=True, anchor="lm")
     c.line(X_VBE, Y_C3, q6["B"][0], q6["B"][1], color=COL_WIRE, width=2.8)
     c.line(q6["C"][0], q6["C"][1], q6["C"][0], Y_GND, color=COL_GND, width=3.0)
     c.dot(q6["C"][0], Y_GND, color=COL_GND)
@@ -828,15 +840,14 @@ def build_schematic():
     Y_E5 = q5["E"][1]   # 513
     Y_E6 = q6["E"][1]   # 797
     c.dot(X_DRV, Y_E5)
-    c.resistor_v(X_DRV, Y_E5, Y_VOUT, "R12", "220Ω", label_side="right")
+    c.resistor_v(X_DRV, Y_E5, Y_VOUT, "R12", "220Ω", label_side="left")
     c.dot(X_DRV, Y_E6)
-    c.resistor_v(X_DRV, Y_VOUT, Y_E6, "R13", "220Ω", label_side="right")
+    c.resistor_v(X_DRV, Y_VOUT, Y_E6, "R13", "220Ω", label_side="left")
     c.dot(X_DRV, Y_VOUT)
 
     # Q7 (TIP41C NPN Power) at (1894, 513): B=(1852, 513), C=(1910, 471), E=(1910, 555)
-    # Heatsink indicator outline around Q7 & Q8
-    c.rect(1838, 452, 2005, 576, fill="#FEE2E2", outline="#EF4444", width=1.6, dash=True, radius=8)
-    c.text(1922, 438, "▲ 装铝散热片 (加绝缘片!)", size=12, color=COL_WARN_TX, bold=True, anchor="cb")
+    c.rect(1838, 452, 2000, 574, fill="#FEE2E2", outline="#EF4444", width=1.6, dash=True, radius=8)
+    c.text(1902, 444, "▲ 装铝散热片(加绝缘片!)", size=12, color=COL_WARN_TX, bold=True, anchor="rb")
     q7 = c.bjt(1894, Y_E5, bjt_type="NPN", mirror=False, flip_v=False,
                ref="Q7", val="TIP41C", label_side="right", power=True)
     c.line(X_DRV, Y_E5, q7["B"][0], q7["B"][1], color=COL_WIRE, width=2.8)
@@ -844,8 +855,8 @@ def build_schematic():
     c.dot(q7["C"][0], Y_VCC, color=COL_VCC)
 
     # Q8 (TIP42C PNP Power, flip_v=True) at (1894, 797): B=(1852, 797), E=(1910, 755), C=(1910, 839)
-    c.rect(1838, 736, 2005, 860, fill="#FEE2E2", outline="#EF4444", width=1.6, dash=True, radius=8)
-    c.text(1922, 872, "▼ 装铝散热片 (加绝缘片!)", size=12, color=COL_WARN_TX, bold=True, anchor="ct")
+    c.rect(1838, 736, 2000, 858, fill="#FEE2E2", outline="#EF4444", width=1.6, dash=True, radius=8)
+    c.text(1902, 868, "▼ 装铝散热片(加绝缘片!)", size=12, color=COL_WARN_TX, bold=True, anchor="rt")
     q8 = c.bjt(1894, Y_E6, bjt_type="PNP", mirror=False, flip_v=True,
                ref="Q8", val="TIP42C", label_side="right", power=True)
     c.line(X_DRV, Y_E6, q8["B"][0], q8["B"][1], color=COL_WIRE, width=2.8)
@@ -854,39 +865,39 @@ def build_schematic():
 
     # R14 (0.33Ω/2W) & R15 (0.33Ω/2W) emitter degeneration / test resistors
     X_PWR = q7["E"][0]  # 1910
-    c.resistor_v(X_PWR, q7["E"][1], Y_VOUT, "R14", "0.33Ω/2W", label_side="left", bh=44)
-    c.resistor_v(X_PWR, Y_VOUT, q8["E"][1], "R15", "0.33Ω/2W", label_side="left", bh=44)
-    c.test_point(1820, 622, "TP6: 调VR2使 V(R14+R15)=20mV", anchor="cm")
+    c.resistor_v(X_PWR, q7["E"][1], Y_VOUT, "R14", "0.33Ω/2W", label_side="right", bh=44)
+    c.resistor_v(X_PWR, Y_VOUT, q8["E"][1], "R15", "0.33Ω/2W", label_side="right", bh=44)
+    c.test_point(1802, 622, "TP6: V(R14+R15)=20mV", anchor="cm")
 
-    # VOUT Midpoint Bus (from R12/R13 at x=1691 -> R14/R15 at x=1910 -> x=2045 -> C11 -> SPK)
-    c.line(X_DRV, Y_VOUT, 2070, Y_VOUT, color=COL_WIRE, width=3.4)
+    # VOUT Midpoint Bus (from R12/R13 at x=1691 -> R14/R15 at x=1910 -> x=2065 -> C11 -> SPK)
+    c.line(X_DRV, Y_VOUT, 2075, Y_VOUT, color=COL_WIRE, width=3.4)
     c.dot(X_PWR, Y_VOUT)
-    c.dot(1990, Y_VOUT)
+    c.dot(2008, Y_VOUT)
     # Connect VOUT down to R7 feedback bus at Y_FB=1150
-    c.line(1990, Y_VOUT, 1990, Y_FB, color=COL_WIRE, width=2.8)
-    c.test_point(1990, 594, "TP5: VOUT≈9.9V", anchor="cm")
+    c.line(2008, Y_VOUT, 2008, Y_FB, color=COL_WIRE, width=2.8)
+    c.test_point(2095, 588, "TP5: VOUT≈9.9V", anchor="cm")
 
-    # Zobel Stability Network (R17=10Ω/1W + C10=100nF CBB) at x=2055
-    X_ZOB = 2055
+    # Zobel Stability Network (R17=10Ω/1W + C10=100nF CBB) at x=2065
+    X_ZOB = 2065
     c.dot(X_ZOB, Y_VOUT)
     c.resistor_v(X_ZOB, Y_VOUT, 800, "R17", "10Ω/1W", label_side="right")
     c.cap_v(X_ZOB, 800, 945, "C10", "100nF CBB", polarized=False, label_side="right", dx=20)
     c.wire_path([(X_ZOB, 945), (X_ZOB, Y_GND)], color=COL_GND, width=2.8)
     c.dot(X_ZOB, Y_GND, color=COL_GND)
-    c.text(X_ZOB + 20, 975, "茹贝尔消振网络", size=12, color=COL_NOTE, anchor="lm")
+    c.text(X_ZOB + 20, 978, "茹贝尔消振网络", size=12, color=COL_NOTE, anchor="lm")
 
     # Output Coupling Cap C11 (2200uF/35V) -> Speaker (4Ω 10W~15W)
-    c.cap_h(2070, 2190, Y_VOUT, "C11", "2200µF/35V", polarized=True, plus_left=True, label_pos="top")
-    c.text(2130, Y_VOUT + 28, "OTL输出隔直", size=12, color=COL_NOTE, anchor="ct")
+    c.cap_h(2075, 2192, Y_VOUT, "C11", "2200µF/35V", polarized=True, plus_left=True, label_pos="top")
+    c.text(2134, Y_VOUT + 28, "OTL输出隔直", size=12, color=COL_NOTE, anchor="ct")
 
-    spk = c.speaker(2218, Y_VOUT + 18)
-    c.line(2190, Y_VOUT, spk["pos"][0], spk["pos"][1], color=COL_WIRE, width=3.4)
-    c.wire_path([spk["neg"], (2218, Y_GND)], color=COL_GND, width=3.4)
-    c.dot(2218, Y_GND, color=COL_GND)
+    spk = c.speaker(2216, Y_VOUT + 18)
+    c.line(2192, Y_VOUT, spk["pos"][0], spk["pos"][1], color=COL_WIRE, width=3.4)
+    c.wire_path([spk["neg"], (2216, Y_GND)], color=COL_GND, width=3.4)
+    c.dot(2216, Y_GND, color=COL_GND)
 
-    c.text(2260, Y_VOUT - 52, "SPK (自购喇叭)", size=15, color=COL_REF, bold=True, anchor="cb")
-    c.text(2260, Y_VOUT + 82, "推荐: 3~4寸全频", size=13, color=COL_VAL, bold=True, anchor="ct")
-    c.text(2260, Y_VOUT + 100, "4Ω / 10W~15W", size=14, color=COL_VCC, bold=True, anchor="ct")
+    c.text(2274, Y_VOUT - 54, "SPK (自购喇叭)", size=15, color=COL_REF, bold=True, anchor="cb")
+    c.text(2284, Y_VOUT + 82, "推荐: 3~4寸全频", size=13, color=COL_VAL, bold=True, anchor="ct")
+    c.text(2284, Y_VOUT + 102, "4Ω / 10W~15W", size=14, color=COL_VCC, bold=True, anchor="ct")
 
     # =========================================================================
     # Bottom Reference Strip: Pinout Diagrams + Safety Notes + Title Block
