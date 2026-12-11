@@ -18,6 +18,7 @@
 
 - **[完整电路原理图（高清 PNG）](docs/schematic.png)** / **[无损矢量图（SVG）](docs/schematic.svg)** —— 3200×2200 工程级原理图，含 5 大功能分区、6 个万用表实测点（TP1~TP6）、三极管实物引脚速查与调试铁律
 - **[电路原理图与工作原理](docs/schematic_and_theory.md)** —— 各级原理详解、多电压性能表、三极管引脚排列速查
+- **[从单管到 8 管：电路设计深度答疑与手算教程](docs/circuit_design_qa.md)**（含 [等效电路拆解图](docs/equivalent_blocks.png)）—— 彻底讲清为何要 8 只管子/多种型号/输入电阻/接地与隔直电容，以及 6 步口算全电路的方法
 - **[元器件采购清单（BOM）与喇叭选购指南](docs/bom.md)** —— 精确规格/数量/参考价、散热绝缘套装、USB 20V 供电方案、推荐购买的喇叭参数
 - **[洞洞板搭建与安全调试指南](docs/build_and_debug_guide.md)** —— 洞洞板分区布局、星型接地、散热片防短路检查、限流防炸机通电流程与故障排查表
 - **[LTspice / SPICE 仿真网表](sim/otl_class_ab_amp.cir)** —— 自带全套三极管 `.model` 模型，直接在 LTspice 打开即可运行瞬态波形（`.tran`）、谐波失真（`.four`）和幅频特性（`.ac`）仿真
