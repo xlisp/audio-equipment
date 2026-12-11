@@ -1,0 +1,133 @@
+* ============================================================================
+* Discrete Transistor Class-AB OTL Mono Audio Power Amplifier (7W~10W @ 4ohm)
+* ============================================================================
+* Supply:  20V DC (USB-C PD 20V trigger or USB 5V->20V boost module)
+*          Also works across 12V..24V DC (1.8W @ 12V, 6.7W @ 20V, 10.5W @ 24V)
+* Load:    4 ohm speaker (also supports 8 ohm)
+* Gain:    Av = 1 + R7/R16 = 23 V/V (~27.2 dB)
+* Quiescent Output Current: ~30mA at Vcc=20V (V(e7,e8) ~ 20mV across R14+R15)
+*
+* How to run in LTspice:
+*   1. Open this file directly in LTspice (File -> Open -> All Files *.*).
+*   2. Click "Run" (the running-man icon).
+*   3. Probe V(spk_pos) for speaker output waveform, V(vout) for DC midpoint,
+*      and V(e7,e8) for quiescent current check (Iq = V(e7,e8) / 0.66).
+*   4. Press Ctrl+L (View -> SPICE Error Log) after .tran to view THD (.four).
+*   5. To run AC Bode plot instead, comment out .tran/.four and uncomment .ac.
+* ============================================================================
+
+* --- Simulation Parameters ---
+.param VCC_VAL=20
+.param VR2_VAL=140     ; 500 ohm trimmer setting (500=safe off, ~140=30mA Iq)
+.param VIN_AMP=0.33    ; 0.33Vpk (~0.23Vrms) -> ~7.5Vpk (~7W RMS into 4 ohm)
+
+* --- Power Supply & Reverse-Polarity Protection ---
+V_PSU   vcc_raw 0   DC {VCC_VAL}
+D1      vcc_raw vcc 1N5822
+C1      vcc     0   2200u IC={VCC_VAL}
+C2      vcc     0   100n
+
+* --- Audio Input (3.5mm Stereo-to-Mono Summing + Volume + RF Filter) ---
+* Change SIN(0 {VIN_AMP} 1k) amplitude/freq as needed; AC 1 used for .ac sweep
+V_IN_L  in_l    0   SIN(0 {VIN_AMP} 1k) AC 1
+V_IN_R  in_r    0   SIN(0 {VIN_AMP} 1k) AC 1
+R_mixL  in_l    in_sum 4.7k
+R_mixR  in_r    in_sum 4.7k
+
+* Volume Potentiometer VR1 (A10K modeled at 100% volume; adjust ratio to test)
+R_vr1a  in_sum  in_vol 100
+R_vr1b  in_vol  0      10k
+
+C3      in_vol  in_ac  4.7u
+R_in    in_ac   b1     1k
+C4      b1      0      1n
+
+* --- Vcc/2 Reference Divider (High-PSRR Filtered) ---
+R1      vcc     vref   10k
+R2      vref    0      10k
+C5      vref    0      100u IC={VCC_VAL/2}
+R3      vref    b1     18k
+
+* --- Input Differential Pair (PNP 2N5401) ---
+R4      vcc     e12    5.6k
+Q1      c1      b1     e12  Q2N5401
+Q2      0       b2     e12  Q2N5401
+R5      c1      0      1.5k
+
+* --- Negative Feedback Network (DC Gain = 1, AC Gain = 23) ---
+R7      vout    b2     22k
+R16     b2      fb_c   1k
+C6      fb_c    0      47u  IC={VCC_VAL/2}
+
+* --- Voltage Amplifier Stage (VAS) + Miller Comp + Bootstrap ---
+Q3      c3      c1     e3   Q2N5551
+R6      e3      0      47
+C7      c3      c1     220p
+R8      vcc     vboot  680
+R9      vboot   c4     680
+C8      vboot   vout   100u IC={VCC_VAL/4}
+
+* --- Class-AB Fail-Safe Vbe Multiplier (Mount Q4 thermally to heatsink!) ---
+Q4      c4      b4     c3   QBD139
+R10     c4      b4     2.2k
+R11     b4      vr2_n  680
+R_vr2   vr2_n   c3     {VR2_VAL}
+C9      c4      c3     100n
+
+* --- Complementary Darlington Power Output Stage ---
+Q5      vcc     c4     e5   QBD139
+Q6      0       c3     e6   QBD140
+R12     e5      vout   220
+R13     e6      vout   220
+
+Q7      vcc     e5     e7   QTIP41C
+Q8      0       e6     e8   QTIP42C
+R14     e7      vout   0.33
+R15     vout    e8     0.33
+
+* --- Output Zobel Network, Coupling Capacitor & Speaker Load ---
+R17     vout    zob    10
+C10     zob     0      100n
+C11     vout    spk_pos 2200u IC={VCC_VAL/2}
+R_SPK   spk_pos 0      4
+
+* ============================================================================
+* Transistor & Diode Models (Self-Contained for LTspice / ngspice)
+* ============================================================================
+.model 1N5822 D(Is=2.5e-5 Rs=0.025 N=1.05 Cjo=200p Vj=0.4 M=0.45 BV=40 IBV=1m)
+
+.model Q2N5401 PNP(Is=1e-14 Bf=150 Vaf=100 Ikf=0.08 Ise=1e-13 Ne=1.5
++ Br=2.0 Var=20 Rb=10 Rc=1 Re=0.5 Cje=15p Cjc=6p Tf=0.5n Tr=20n)
+
+.model Q2N5551 NPN(Is=1e-14 Bf=150 Vaf=100 Ikf=0.10 Ise=1e-13 Ne=1.5
++ Br=2.0 Var=20 Rb=10 Rc=1 Re=0.5 Cje=15p Cjc=5p Tf=0.4n Tr=20n)
+
+.model QBD139 NPN(Is=1e-13 Bf=100 Vaf=80 Ikf=0.5 Ise=1e-12 Ne=1.5
++ Br=2.0 Var=20 Rb=5 Rc=0.5 Re=0.2 Cje=45p Cjc=18p Tf=1.2n Tr=50n)
+
+.model QBD140 PNP(Is=1e-13 Bf=100 Vaf=80 Ikf=0.5 Ise=1e-12 Ne=1.5
++ Br=2.0 Var=20 Rb=5 Rc=0.5 Re=0.2 Cje=45p Cjc=18p Tf=1.2n Tr=50n)
+
+.model QTIP41C NPN(Is=2e-12 Bf=45 Vaf=60 Ikf=3.0 Ise=2e-11 Ne=1.5
++ Br=2.0 Var=15 Rb=2 Rc=0.15 Re=0.08 Cje=250p Cjc=90p Tf=40n Tr=200n)
+
+.model QTIP42C PNP(Is=2e-12 Bf=45 Vaf=60 Ikf=3.0 Ise=2e-11 Ne=1.5
++ Br=2.0 Var=15 Rb=2 Rc=0.15 Re=0.08 Cje=250p Cjc=90p Tf=40n Tr=200n)
+
+* ============================================================================
+* Analysis Commands
+* ============================================================================
+* 1) Transient Analysis (5ms at 1kHz, skip first 1ms for steady-state) + THD
+.tran 0 10m 5m 1u
+.four 1k V(spk_pos)
+.meas TRAN Vout_pk   MAX V(spk_pos)
+.meas TRAN Vout_rms  RMS V(spk_pos)
+.meas TRAN P_load_W  PARAM (Vout_rms*Vout_rms)/4
+
+* 2) DC Operating Point (uncomment to inspect DC bias only)
+*.op
+
+* 3) AC Frequency Response 10Hz..1MHz (uncomment this and comment .tran above)
+*.ac dec 50 10 1Meg
+
+.end
