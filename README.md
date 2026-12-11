@@ -16,6 +16,11 @@
 
 ## 项目文件导航
 
+- **🌟 [电路小白连环画教程（14 格图解，从单管一路拼出 8 管功放）](docs/learn/README.md)** —— 如果只看懂单管放大电路，**请先从这里读起！** 每格只加一个元件（橙色高亮），配齐 14 张高清图，彻底讲懂箭头、射极跟随、上下推挽、`Q4` 偏置、差分对“分一碗饭”和负反馈
+  - [第 1 篇：从单管共射出发（第 0~2 格）](docs/learn/01_single_transistor.md)
+  - [第 2 篇：搭出大力士输出级 Q7/Q8/Q4/Q5/Q6（第 3~7 格）](docs/learn/02_output_stage.md)
+  - [第 3 篇：加回 Q3 与拆穿差分对 Q1/Q2（第 8~10 格）](docs/learn/03_voltage_amp_and_diff_pair.md)
+  - [第 4 篇：23 倍音量 + 6 个补丁 + 全图对照（第 11~13 格）](docs/learn/04_gain_patches_and_full_map.md)
 - **[完整电路原理图（高清 PNG）](docs/schematic.png)** / **[无损矢量图（SVG）](docs/schematic.svg)** —— 3200×2200 工程级原理图，含 5 大功能分区、6 个万用表实测点（TP1~TP6）、三极管实物引脚速查与调试铁律
 - **[电路原理图与工作原理](docs/schematic_and_theory.md)** —— 各级原理详解、多电压性能表、三极管引脚排列速查
 - **[从单管到 8 管：电路设计深度答疑与手算教程](docs/circuit_design_qa.md)**（含 [等效电路拆解图](docs/equivalent_blocks.png)）—— 彻底讲清为何要 8 只管子/多种型号/输入电阻/接地与隔直电容，以及 6 步口算全电路的方法

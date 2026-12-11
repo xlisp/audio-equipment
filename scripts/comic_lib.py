@@ -34,7 +34,7 @@ NAME = "#0B4F8C"
 PANEL_BG = "#F8FAFC"
 PANEL_BD = "#CBD5E1"
 
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_.+\-−×/=≈()%µΩ°~:,'’]+|\s+|.", re.S)
+_TOKEN_RE = re.compile(r"(?:[A-Za-z0-9_.+\-−×/=≈()%µΩ°~:,'’]+|\s+|.)[。，、；：！？）】》」』”’]*", re.S)
 
 
 class Comic:
@@ -253,7 +253,7 @@ class Comic:
             self.text(x - pw - 4, cy - g - 9, "+", 16, RED, True, "rm")
         else:
             self.line(x - pw, cy + g, x + pw, cy + g, col, 3.6)
-        self._labels(x, cy, name, val, side, col, dx=pw + 8)
+        self._labels(x, cy, name, val, side, col, dx=pw + (18 if (pol and side == "l") else 8))
 
     def cap_h(self, x1, x2, y, name="", val="", side="t", col=INK, pol=False, ph=17):
         cx = (x1 + x2) / 2
@@ -266,7 +266,7 @@ class Comic:
             self.text(cx - g - 10, y - ph - 2, "+", 16, RED, True, "cb")
         else:
             self.line(cx + g, y - ph, cx + g, y + ph, col, 3.6)
-        self._labels(cx, y, name, val, side, col, dx=ph + 6)
+        self._labels(cx, y, name, val, side, col, dx=ph + (14 if (pol and side == "t") else 6))
 
     def batt_v(self, x, y1, y2, label="", side="r", col=INK, sub=""):
         cy = (y1 + y2) / 2

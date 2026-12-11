@@ -31,7 +31,7 @@ def frame00():
 
     # ---- Panel A: NPN
     c.panel(30, 118, 490, 668, "NPN 三极管")
-    c.text(260, 150, "（2N5551、BD139、TIP41C 都是这种）", 14, NOTE, False, "ct")
+    c.text(260, 162, "（2N5551、BD139、TIP41C 都是这种）", 14, NOTE, False, "ct")
     q = c.bjt(250, 410, "NPN", k=1.9, pins=False)
     bx, by = q["B"]
     cx_, cy_ = q["C"]
@@ -54,7 +54,7 @@ def frame00():
 
     # ---- Panel B: PNP
     c.panel(510, 118, 970, 668, "PNP 三极管")
-    c.text(740, 150, "（2N5401、BD140、TIP42C 都是这种）", 14, NOTE, False, "ct")
+    c.text(740, 162, "（2N5401、BD140、TIP42C 都是这种）", 14, NOTE, False, "ct")
     q = c.bjt(730, 410, "PNP", flip=True, k=1.9, pins=False)
     bx, by = q["B"]
     ex, ey = q["E"]
@@ -135,7 +135,7 @@ def frame01():
     c.gnd(ex, Y_BOT)
     # supply
     c.line(860, Y_TOP, 860, 420)
-    c.batt_v(860, 420, 500, "VCC", "r", sub="20V")
+    c.batt_v(860, 420, 500, "VCC", "l", sub="20V")
     c.line(860, 500, 860, Y_BOT)
     c.line(150, Y_BOT, 860, Y_BOT)
     c.circle(600, Y_BOT, 6, fill="#FFFFFF", outline=INK, w=2.4)
@@ -147,8 +147,8 @@ def frame01():
     c.line(150, 600, 150, 620)
     c.line(150, 700, 150, Y_BOT)
 
-    c.wave(205, 560, 375, 660, "sine", BLUE, 0.25, "输入 ui：±0.1V（很小）")
-    c.arrow(290, 556, 290, 462, BLUE, 2.4, 10)
+    c.wave(205, 575, 375, 675, "sine", BLUE, 0.25, "输入 ui：±0.1V（很小）")
+    c.arrow(290, 540, 290, 462, BLUE, 2.4, 10)
     c.wave(640, 220, 830, 300, "inv", RED, 0.8, "输出 uo：±1.5V，而且上下颠倒", dc="10V")
 
     c.note(30, 120, 330, ["Rc 的作用：把“电流变化”变成“电压变化”。",
@@ -202,8 +202,8 @@ def frame02():
     c.line(bx, by, 150, by)
     c.src_v(150, by, 590, "", "l")
     c.gnd(150, 590)
-    c.bigx(600, 300)
-    c.note(50, 520, 280, ["15kΩ 推 4Ω：像用吸管给浴缸放水"], size=14)
+    c.bigx(630, 275)
+    c.note(46, 240, 260, ["15kΩ 推 4Ω：像用细吸管给浴缸放水"], size=14)
 
     # Panel B
     c.panel(770, 118, 1470, 650, "失败 B：把喇叭直接当 Rc")
@@ -215,7 +215,7 @@ def frame02():
     c.line(cx_, 210, cx_, 282)
     c.line(cx_, 282, cx_ + 22, 282)
     c.speaker(cx_ + 22, 300, NEW, "", "")
-    c.text(cx_ + 100, 300, "4Ω 喇叭 = Rc", 15, NEW, True, "lm")
+    c.text(cx_ + 118, 300, "4Ω 喇叭 = Rc", 15, NEW, True, "lm")
     c.line(cx_ + 22, 318, cx_, 318)
     c.line(cx_, 318, cx_, cy_)
     c.line(ex, ey, ex, 590)
@@ -276,7 +276,7 @@ def frame03():
     bx, by = q["B"]
     cx_, cy_ = q["C"]
     ex, ey = q["E"]
-    c.rail(cx_, 1300, 190, "+10V", RED)
+    c.rail(cx_, 1220, 190, "+10V", RED)
     c.line(cx_, 190, cx_, cy_)
     c.line(ex, ey, ex, 470)
     c.line(ex, 470, 1220, 470)
@@ -286,8 +286,8 @@ def frame03():
     c.line(bx, by, 880, by)
     c.src_v(880, by, 560, "输入", "l")
     c.gnd(880, 560)
-    c.arrow(ex + 20, 445, 1200, 445, RED, 3)
-    c.text(1130, 436, "只能“推”出电流", 14, RED, True, "cb")
+    c.arrow(ex + 22, 445, 1200, 445, RED, 3)
+    c.text(1148, 434, "只能“推”出电流", 14, RED, True, "cb")
     c.wave(790, 200, 980, 290, "sine", BLUE, 0.75, "输入（有正有负）")
     c.wave(1270, 200, 1460, 290, "half", RED, 0.75, "喇叭上：下半截没了")
     c.bigx(1420, 380, 26)
@@ -338,7 +338,7 @@ def frame04():
     c.arrow(700, Y_O + 52, xo + 30, Y_O + 52, BLUE, 3)
     c.arrow(xo + 36, 650, xo + 36, 755, BLUE, 4)
     c.text(xo + 46, 700, "负半周：下管“拉”", 15, BLUE, True, "lm")
-    c.note(560, 380, 700, ["两个 E 汇合 = 输出点"], size=13)
+    c.note(555, 388, 725, ["两个 E 汇合 = 输出点"], size=13)
 
     c.wave(40, 190, 250, 300, "sine", BLUE, 0.8, "输入 ±7V")
     c.wave(790, 570, 1000, 690, "xover", RED, 0.8, "输出：中间断一截！")
@@ -391,8 +391,8 @@ def frame05():
     c.speaker(640, Y_O + 18)
     c.line(640, Y_O + 36, 640, 600)
     c.gnd(640, 600)
-    c.wave(530, 640, 740, 750, "sine", RED, 0.8, "输出：完整、无缺口")
-    c.tick(720, 600)
+    c.wave(530, 646, 740, 754, "sine", RED, 0.8, "输出：完整、无缺口")
+    c.tick(726, 588)
     c.text(345, 330, "上管 B = 输入 + 0.65V", 14, NEW, True, "lb")
     c.text(345, 612, "下管 B = 输入 − 0.65V", 14, NEW, True, "lt")
     c.note(40, 830, 750, [
@@ -420,8 +420,8 @@ def frame05():
     c.text(tx, 232, "接上管 B", 14, NAME, True, "cb")
     c.line(tx, 560, tx, 610)
     c.text(tx, 618, "接下管 B", 14, NAME, True, "ct")
-    c.text(1290, 425, "≡", 46, INK, True, "cm")
-    c.batt_v(1380, 380, 470, "可调电池", "r", col=NEW)
+    c.text(1255, 425, "≡", 46, INK, True, "cm")
+    c.batt_v(1335, 380, 470, "可调电池", "r", col=NEW)
     c.note(805, 660, 1455, [
         "① Q4 的 B-E 两脚永远约 0.65V。",
         "② 所以下面电阻上的电流 I = 0.65V ÷ (R11 + VR2)。",
@@ -466,12 +466,12 @@ def frame06():
     c.res_v(xd, YO, 580, "R13", "220Ω", "l", col=NEW, body=40)
     c.res_v(xp, q7["E"][1], YO, "R14", "0.33Ω", "r", col=NEW, body=36)
     c.res_v(xp, YO, q8["E"][1], "R15", "0.33Ω", "r", col=NEW, body=36)
-    c.line(xd, YO, 820, YO)
+    c.line(xd, YO, 790, YO)
     c.dot(xd, YO)
     c.dot(xp, YO)
-    c.speaker(820, YO + 18)
-    c.line(820, YO + 36, 820, 600)
-    c.gnd(820, 600)
+    c.speaker(790, YO + 18)
+    c.line(790, YO + 36, 790, 600)
+    c.gnd(790, 600)
     # bias stack
     c.path([q5["B"], (300, 300), (300, 360)])
     c.batt_v(300, 360, 425, "1.25V", "l")
@@ -483,21 +483,19 @@ def frame06():
     c.src_v(150, YO, 700, "输入", "l")
     c.gnd(150, 700)
     c.note(40, 760, 360, ["两颗合计 2.5V（真电路里 = Q4）"], size=14)
-    c.rect(560, 300, 730, 440, outline=PURPLE, w=2, r=10, dash=True)
-    c.rect(560, 510, 730, 650, outline=PURPLE, w=2, r=10, dash=True)
-    c.rect(370, 240, 480, 440, outline=PURPLE, w=2, r=10, dash=True)
-    c.rect(370, 510, 480, 710, outline=PURPLE, w=2, r=10, dash=True)
-    c.text(560, 230, "Q5 + Q7 = 一只“超级 NPN”", 15, PURPLE, True, "lb")
-    c.text(560, 690, "Q6 + Q8 = 一只“超级 PNP”", 15, PURPLE, True, "lt")
+    c.rect(355, 224, 768, 434, outline=PURPLE, w=2, r=12, dash=True)
+    c.rect(355, 518, 768, 728, outline=PURPLE, w=2, r=12, dash=True)
+    c.text(764, 214, "上臂：Q5 + Q7 = 一只“超级 NPN”", 15, PURPLE, True, "rb")
+    c.text(764, 738, "下臂：Q6 + Q8 = 一只“超级 PNP”", 15, PURPLE, True, "rt")
 
-    c.note(900, 118, 1470, [
+    c.note(920, 118, 1470, [
         "喇叭峰值电流约 1.9A，TIP41C 的 β 只有约 45：",
         ("大管 B 要 1.9A ÷ 45 ≈ 42mA —— 前面小管给不起！", RED, True),
         "前面串一只 BD139（β ≈ 100）：",
         ("42mA ÷ 100 = 0.42mA —— 轻松！", GREEN, True),
         "合起来 β ≈ 100 × 45 = 4500，这就叫“达林顿（复合管）”。",
     ], title="为什么要两级接力？", size=15)
-    c.note(900, 450, 1470, [
+    c.note(920, 450, 1470, [
         ("R14 / R15（0.33Ω 水泥电阻）", NEW, True),
         "大管电流变大 → 电阻压降变大 → 自动把电流压回去（防热失控）。还能当“电流表”：两端 20mV ÷ 0.66Ω ≈ 30mA。",
         ("R12 / R13（220Ω）", NEW, True),
@@ -539,19 +537,20 @@ def frame07():
     c.line(1040, 210, 1040, 300)
     c.line(1040, 560, 1040, 600)
     c.gnd(1040, 600)
-    c.line(830, 430, 940, 430)
-    c.src_v(830, 430, 560, "10V+信号", "l")
-    c.gnd(830, 560)
+    c.line(860, 430, 940, 430)
+    c.src_v(860, 430, 560, "10V", "l", sub="+信号")
+    c.gnd(860, 560)
     c.line(1140, 430, 1200, 430)
     c.dot(1200, 430)
     c.text(1200, 452, "VOUT", 14, NAME, True, "ct")
     c.cap_h(1200, 1300, 430, "C11", "2200µF", "t", col=NEW, pol=True)
     c.line(1300, 430, 1340, 430)
     c.speaker(1340, 448)
-    c.line(1340, 466, 1340, 560)
-    c.gnd(1340, 560)
-    c.wave(1160, 160, 1330, 240, "sine", RED, 0.6, "VOUT：以 10V 为中心", dc="10V")
-    c.wave(1260, 560, 1460, 625, "sine", RED, 0.75, "", dc="0V")
+    c.line(1340, 466, 1340, 535)
+    c.line(1340, 535, 1230, 535)
+    c.gnd(1230, 535)
+    c.wave(1210, 200, 1435, 285, "sine", RED, 0.6, "VOUT：以 10V 为中心", dc="10V")
+    c.wave(1265, 560, 1455, 626, "sine", RED, 0.75, "", dc="0V")
     c.text(1360, 548, "喇叭上：回到 0V 中心", 13, INK, True, "cb")
 
     c.note(30, 660, 720, [
@@ -615,7 +614,7 @@ def frame08():
     c.text(400, 170, "静态电流", 13, RED, True, "lt")
     c.text(400, 190, "6.4mA ↓", 13, RED, True, "lt")
     c.wave(40, 420, 210, 500, "sine", BLUE, 0.22, "Q3 基极：小信号", dc="0.95V")
-    c.arrow(170, 504, 250, 630, BLUE, 2.2, 10)
+    c.arrow(155, 504, 185, 628, BLUE, 2.2, 10)
     c.wave(700, 300, 900, 390, "inv", RED, 0.8, "VOUT：大信号（倒相）", dc="10V")
 
     c.note(940, 118, 1470, [
@@ -644,8 +643,8 @@ def frame08():
 def bars(c, x, y, i1, i2, title, sub):
     c.rect(x, y, x + 200, y + 190, fill="#FFFFFF", outline=PANEL_BD, w=1.6, r=10)
     c.text(x + 100, y + 12, title, 15, INK, True, "ct")
-    base = y + 150
-    scale = 70
+    base = y + 158
+    scale = 54
     c.rect(x + 45, base - i1 * scale, x + 85, base, fill="#FDBA74", outline=NEW, w=2, r=3)
     c.rect(x + 115, base - i2 * scale, x + 155, base, fill="#BFDBFE", outline=BLUE, w=2, r=3)
     c.text(x + 65, base + 6, "Q1", 13, NEW, True, "ct")
@@ -661,7 +660,7 @@ def frame09():
     YP, YG = 150, 760
     c.panel(30, 118, 760, 940, None)
     c.rail(250, 560, YP, "+20V", RED)
-    c.res_v(400, YP, 300, "R4", "5.6kΩ", "r", col=NEW)
+    c.res_v(400, YP, 300, "R4", "5.6kΩ", "l", col=NEW)
     c.line(400, 300, 400, 320)
     c.dot(400, 320)
     q1 = c.bjt(300, 430, "PNP", flip=True, k=1.2, col=NEW)
@@ -782,7 +781,7 @@ def frame10():
     c.line(800, 600, 800, YG)
     c.line(880, 500, 960, 500)
     c.dot(960, 500)
-    c.text(972, 488, "VOUT", 15, NAME, True, "lb")
+    c.text(946, 524, "VOUT", 15, NAME, True, "rt")
     c.cap_h(960, 1030, 500, "C11", "", "t", pol=True)
     c.speaker(1030, 518, sub="")
     c.line(1030, 536, 1030, YG)
@@ -796,14 +795,14 @@ def frame10():
     c.line(XF, 430, q2["B"][0], 430, NEW, 3)
     c.dot(XF, 430, NEW)
     c.text(XF + 8, 410, "B2", 15, NEW, True, "lb")
-    c.text(880, 860, "反馈线：把 VOUT 送回 B2", 14, NEW, True, "lt")
+    c.text(875, 862, "反馈线：把 VOUT 送回 B2", 14, NEW, True, "ct")
 
     # numbered chain badges
-    c.badge(990, 540, "1")
+    c.badge(990, 545, "1")
     c.badge(555, 470, "2")
     c.badge(492, 380, "3")
     c.badge(228, 380, "4")
-    c.badge(240, 720, "5")
+    c.badge(x1c + 24, 720, "5")
     c.badge(560, 700, "6")
     c.badge(800, 375, "7")
 
@@ -838,8 +837,7 @@ def frame11():
 
     c.panel(30, 118, 740, 960, "反馈网络：B2 这一侧")
     X = 330
-    c.line(X, 200, 520, 200)
-    c.text(530, 200, "来自 VOUT", 15, NAME, True, "lm")
+    c.text(X, 188, "来自 VOUT", 15, NAME, True, "cb")
     c.res_v(X, 200, 380, "R7", "22kΩ", "r")
     c.line(X, 380, X, 410)
     c.dot(X, 410)
@@ -962,16 +960,16 @@ def frame12():
 
     # 2 Miller C7
     x, y = card(1, "② C7 米勒电容：防止自激啸叫")
-    q = c.bjt(x + 200, y + 175, "NPN")
+    q = c.bjt(x + 200, y + 195, "NPN")
     c.line(q["B"][0], q["B"][1], x + 100, q["B"][1])
     c.dot(x + 130, q["B"][1])
-    c.path([(x + 130, q["B"][1]), (x + 130, y + 85), (x + 170, y + 85)])
-    c.cap_h(x + 170, q["C"][0], y + 85, "C7", "220pF", "t", col=NEW)
-    c.line(q["C"][0], q["C"][1], q["C"][0], y + 85)
-    c.dot(q["C"][0], y + 85)
-    c.line(q["C"][0], y + 85, q["C"][0], y + 70)
-    c.line(q["E"][0], q["E"][1], q["E"][0], y + 250)
-    c.text(x + 255, y + 175, "Q3", 16, NAME, True, "lm")
+    c.path([(x + 130, q["B"][1]), (x + 130, y + 115), (x + 170, y + 115)])
+    c.cap_h(x + 170, q["C"][0], y + 115, "C7", "220pF", "t", col=NEW)
+    c.line(q["C"][0], q["C"][1], q["C"][0], y + 115)
+    c.dot(q["C"][0], y + 115)
+    c.line(q["C"][0], y + 115, q["C"][0], y + 92)
+    c.line(q["E"][0], q["E"][1], q["E"][0], y + 266)
+    c.text(x + 255, y + 195, "Q3", 16, NAME, True, "lm")
     c.note(x + 12, y + 290, x + W - 12, [
         "跨在 Q3 的 C 和 B 之间。对声音几乎看不见；到几百 kHz 时把 Q3 的放大压下来，给高频“踩刹车”，不让整机变成振荡器。",
     ], size=13)
@@ -994,52 +992,52 @@ def frame12():
     # 4 Zobel
     x, y = card(3, "④ R17 + C10 茹贝尔网络：稳住喇叭")
     X = x + 130
-    c.line(x + 50, y + 90, X + 170, y + 90)
-    c.text(x + 50, y + 80, "VOUT", 13, NAME, True, "lb")
-    c.dot(X, y + 90)
-    c.res_v(X, y + 90, y + 170, "R17", "10Ω", "l", col=NEW, body=36)
-    c.cap_v(X, y + 170, y + 240, "C10", "100nF", "l", col=NEW)
-    c.gnd(X, y + 240)
-    c.speaker(X + 170, y + 108, sub="")
-    c.line(X + 170, y + 126, X + 170, y + 240)
-    c.gnd(X + 170, y + 240)
+    c.line(x + 50, y + 114, X + 170, y + 114)
+    c.text(x + 50, y + 104, "VOUT", 13, NAME, True, "lb")
+    c.dot(X, y + 114)
+    c.res_v(X, y + 114, y + 184, "R17", "10Ω", "l", col=NEW, body=34)
+    c.cap_v(X, y + 184, y + 248, "C10", "100nF", "l", col=NEW)
+    c.gnd(X, y + 248)
+    c.speaker(X + 170, y + 132, sub="")
+    c.line(X + 170, y + 150, X + 170, y + 248)
+    c.gnd(X + 170, y + 248)
     c.note(x + 12, y + 290, x + W - 12, [
         "喇叭音圈是线圈，频率越高阻抗越大，容易引发高频自激。C10 在高频时接通，挂上 10Ω 纯电阻当“锚”。",
     ], size=13)
 
     # 5 power input
     x, y = card(4, "⑤ D1 + C1 + C2：电源入口")
-    c.text(x + 50, y + 100, "+20V 进", 13, RED, True, "lb")
-    c.diode_h(x + 50, x + 170, y + 110, "D1", "1N5822", col=NEW)
-    c.line(x + 170, y + 110, x + 400, y + 110, RED, 3)
-    c.text(x + 400, y + 100, "VCC", 13, RED, True, "rb")
-    c.dot(x + 240, y + 110)
-    c.cap_v(x + 240, y + 110, y + 220, "C1", "2200µF", "l", col=NEW, pol=True)
-    c.gnd(x + 240, y + 220)
-    c.dot(x + 340, y + 110)
-    c.cap_v(x + 340, y + 110, y + 220, "C2", "100nF", "r", col=NEW)
-    c.gnd(x + 340, y + 220)
+    c.text(x + 68, y + 115, "+20V", 13, RED, True, "rm")
+    c.diode_h(x + 74, x + 190, y + 115, "D1", "1N5822", col=NEW)
+    c.line(x + 190, y + 115, x + 410, y + 115, RED, 3)
+    c.text(x + 410, y + 105, "VCC", 13, RED, True, "rb")
+    c.dot(x + 255, y + 115)
+    c.cap_v(x + 255, y + 115, y + 225, "C1", "2200µF", "l", col=NEW, pol=True)
+    c.gnd(x + 255, y + 225)
+    c.dot(x + 345, y + 115)
+    c.cap_v(x + 345, y + 115, y + 225, "C2", "100nF", "r", col=NEW)
+    c.gnd(x + 345, y + 225)
     c.note(x + 12, y + 290, x + W - 12, [
         "D1：插反电源也不烧。C1：功放旁的大水缸，鼓点瞬间补 2A。C2：把高频毛刺倒进地里。",
     ], size=13)
 
     # 6 input mixing
     x, y = card(5, "⑥ 输入：左右混音 + 音量 + 抗干扰")
-    c.text(x + 40, y + 90, "L", 15, NAME, True, "rm")
-    c.text(x + 40, y + 150, "R", 15, NAME, True, "rm")
-    c.res_h(x + 45, x + 150, y + 90, "R_mixL", "4.7k", "t", col=NEW, body=40)
-    c.res_h(x + 45, x + 150, y + 150, "", "", "t", col=NEW, body=40)
-    c.text(x + 97, y + 166, "R_mixR 4.7k", 12, NEW, True, "ct")
-    c.path([(x + 150, y + 90), (x + 150, y + 150)])
-    c.dot(x + 150, y + 120)
-    c.path([(x + 150, y + 120), (x + 200, y + 120), (x + 200, y + 140)])
-    wx, wy = c.pot_v(x + 200, y + 140, y + 240, "VR1", "", col=NEW)
-    c.gnd(x + 200, y + 240)
+    c.text(x + 40, y + 110, "L", 15, NAME, True, "rm")
+    c.text(x + 40, y + 166, "R", 15, NAME, True, "rm")
+    c.res_h(x + 45, x + 150, y + 110, "R_mixL", "4.7k", "t", col=NEW, body=40)
+    c.res_h(x + 45, x + 150, y + 166, "", "", "t", col=NEW, body=40)
+    c.text(x + 97, y + 182, "R_mixR 4.7k", 12, NEW, True, "ct")
+    c.path([(x + 150, y + 110), (x + 150, y + 166)])
+    c.dot(x + 150, y + 138)
+    c.path([(x + 150, y + 138), (x + 200, y + 138), (x + 200, y + 152)])
+    wx, wy = c.pot_v(x + 200, y + 152, y + 244, "VR1", "", col=NEW)
+    c.gnd(x + 200, y + 244)
     c.res_h(wx, wx + 100, wy, "R_in", "1k", "t", col=NEW, body=36)
     c.dot(wx + 100, wy)
-    c.cap_v(wx + 100, wy, wy + 60, "", "", col=NEW)
-    c.text(wx + 122, wy + 30, "C4 1nF", 12, NEW, True, "lm")
-    c.gnd(wx + 100, wy + 60)
+    c.cap_v(wx + 100, wy, wy + 52, "", "", col=NEW)
+    c.text(wx + 122, wy + 26, "C4 1nF", 12, NEW, True, "lm")
+    c.gnd(wx + 100, wy + 52)
     c.note(x + 12, y + 290, x + W - 12, [
         "两颗 4.7k 防止手机左右声道直接短路；VR1 调音量；R_in + C4 把手机射频、升压板杂波倒进地里。",
     ], size=13)
@@ -1062,28 +1060,29 @@ def frame13():
     font = ImageFont.truetype(FONT_FILE, int(17 * k), index=11 if IS_PINGFANG else 0)
 
     groups = [
-        # (x1,y1,x2,y2, color, tag)
-        ((1092, 760, 1220, 1000), (234, 88, 12), "第1/8格 Q3 共射"),
-        ((1838, 452, 2000, 860), (124, 58, 237), "第3/4格 推挽大管"),
-        ((1236, 465, 1560, 850), (220, 38, 38), "第5格 Q4 偏置"),
-        ((1630, 430, 1765, 885), (219, 39, 119), "第6格 达林顿"),
-        ((2085, 610, 2195, 700), (13, 148, 136), "第7格 C11"),
-        ((1300, 185, 1380, 465), (234, 88, 12), "第8格 R8 R9"),
-        ((712, 225, 965, 975), (5, 150, 105), "第9/10格 差分对"),
-        ((1110, 1118, 1320, 1180), (5, 150, 105), "第10格 R7"),
-        ((925, 840, 1005, 1130), (37, 99, 235), "第11格 R16 C6"),
-        ((490, 180, 700, 600), (37, 99, 235), "第11格 VREF R3"),
-        ((1420, 280, 1560, 352), (100, 116, 139), "补丁① C8"),
-        ((1078, 672, 1172, 728), (100, 116, 139), "补丁② C7"),
-        ((2048, 680, 2150, 965), (100, 116, 139), "补丁④ 茹贝尔"),
-        ((50, 100, 410, 460), (100, 116, 139), "补丁⑤ 电源"),
-        ((50, 480, 590, 900), (100, 116, 139), "补丁⑥ 输入"),
+        # (x1,y1,x2,y2, color, tag, tag_pos)  tag_pos: "top" or "bottom"
+        ((1092, 760, 1220, 1000), (234, 88, 12), "第1/8格 Q3 共射", "bottom"),
+        ((1838, 452, 2000, 860), (124, 58, 237), "第3/4格 推挽大管", "top"),
+        ((1236, 465, 1560, 850), (220, 38, 38), "第5格 Q4 偏置", "bottom"),
+        ((1630, 430, 1765, 885), (219, 39, 119), "第6格 达林顿", "top"),
+        ((2085, 610, 2195, 700), (13, 148, 136), "第7格 C11", "top"),
+        ((1300, 185, 1380, 465), (234, 88, 12), "第8格 R8 R9", "top"),
+        ((712, 225, 965, 975), (5, 150, 105), "第9/10格 差分对", "top"),
+        ((1110, 1118, 1320, 1180), (5, 150, 105), "第10格 R7", "top"),
+        ((925, 840, 1005, 1130), (37, 99, 235), "第11格 R16 C6", "bottom"),
+        ((490, 180, 700, 600), (37, 99, 235), "第11格 VREF R3", "top"),
+        ((1420, 280, 1560, 352), (100, 116, 139), "补丁① C8", "top"),
+        ((1078, 672, 1172, 728), (100, 116, 139), "补丁② C7", "top"),
+        ((2048, 706, 2150, 965), (100, 116, 139), "补丁④ 茹贝尔", "bottom"),
+        ((50, 100, 410, 460), (100, 116, 139), "补丁⑤ 电源", "top"),
+        ((50, 480, 590, 900), (100, 116, 139), "补丁⑥ 输入", "top"),
     ]
-    for (x1, y1, x2, y2), col, tag in groups:
+    for (x1, y1, x2, y2), col, tag, pos in groups:
         box = [x1 * k, y1 * k, x2 * k, y2 * k]
         d.rounded_rectangle(box, radius=10 * k, fill=col + (38,), outline=col + (255,), width=int(3 * k))
         tw = d.textlength(tag, font=font)
-        tx, ty = x1 * k + 4 * k, y1 * k - 26 * k
+        tx = x1 * k + 4 * k
+        ty = (y1 * k - 26 * k) if pos == "top" else (y2 * k + 4 * k)
         d.rounded_rectangle([tx - 4 * k, ty - 2 * k, tx + tw + 6 * k, ty + 22 * k], radius=6 * k,
                             fill=col + (235,))
         d.text((tx + 1 * k, ty), tag, font=font, fill=(255, 255, 255, 255))
